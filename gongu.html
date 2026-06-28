@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WOOING Jewelry (JK collection)</title>
+
+<!-- ===== 검색/공유 미리보기 (선택, 나중에 수정) ===== -->
+<meta property="og:title" content="WOOING Jewelry (JK collection)">
+<meta property="og:description" content="WOOING Jewelry — JK collection">
+<meta property="og:type" content="website">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+
+<style>
+  /* ============================================================
+     색상 테마 — 여기 5줄만 바꾸면 전체 색이 바뀝니다
+     ============================================================ */
+  :root{
+    --bg:        #F7F4FB;   /* 배경 (연한 라벤더 화이트) */
+    --card:      #FFFFFF;   /* 카드 배경 */
+    --ink:       #2A2433;   /* 기본 글자색 (딥 플럼) */
+    --muted:     #8B829B;   /* 흐린 글자 (설명, 정가) */
+    --line:      #EBE5F2;   /* 구분선 */
+    --accent:    #7C4DD6;   /* 포인트 색 (버튼, 가격) */
+    --accent-ink:#5E33B0;   /* 진한 포인트 (가격 강조) */
+    --accent-soft:#F0E9FB;  /* 연한 포인트 (배지, 배너) */
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px 60px;}
+
+  /* ---------- 헤더 ---------- */
+  header{padding:34px 4px 18px;text-align:center;}
+  header .eyebrow{
+    font-size:12px;letter-spacing:.16em;color:var(--accent-ink);
+    font-weight:700;text-transform:uppercase;
+  }
+  header h1{
+    font-size:30px;font-weight:800;margin-top:8px;letter-spacing:-.02em;
+  }
+  header p{font-size:14px;color:var(--muted);margin-top:8px;}
+
+  /* ---------- 마감 D-day 배너 (시그니처) ---------- */
+  .deadline{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--accent-soft);
+    color:var(--accent-ink);
+    border-radius:14px;
+    padding:13px 16px;
+    font-size:14px;font-weight:700;
+    margin:6px 0 14px;
+  }
+  .deadline .dday{
+    background:var(--accent);color:#fff;
+    padding:3px 10px;border-radius:999px;font-size:13px;
+  }
+  .deadline.closed{background:#F0EDE9;color:var(--muted);}
+  .deadline.closed .dday{background:var(--muted);}
+
+  /* ---------- 안내 칩 ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:26px;}
+  .chips span{
+    font-size:12.5px;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;background:var(--card);
+  }
+
+  /* ---------- 상품 그리드 (2단) ---------- */
+  #products{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:13px;
+  }
+
+  /* ---------- 상품 카드 ---------- */
+  .card{
+    display:flex;
+    flex-direction:column;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    overflow:hidden;
+  }
+  .card.soldout{opacity:.6;}
+
+  .thumb{position:relative;width:100%;aspect-ratio:1/1;background:#F1EBE3;overflow:hidden;}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .thumb .ph{
+    width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+    flex-direction:column;gap:6px;
+    background:linear-gradient(135deg,#F3EDE5,#E9E0D5);
+    color:#B6AA9C;font-size:13px;font-weight:600;
+  }
+  .badge{
+    position:absolute;top:10px;left:10px;
+    background:var(--accent);color:#fff;
+    font-size:12px;font-weight:800;
+    padding:4px 9px;border-radius:999px;
+  }
+  .soldout-tag{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:rgba(42,36,51,.45);color:#fff;font-size:16px;font-weight:800;letter-spacing:.08em;
+  }
+
+  .body{
+    display:flex;flex-direction:column;flex:1;
+    padding:13px 13px 14px;
+  }
+  .body h2{font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.35;}
+  .body .desc{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.55;white-space:pre-line;}
+
+  .price{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin-top:11px;}
+  .price .was{font-size:12px;color:var(--muted);text-decoration:line-through;}
+  .price .now{font-size:18px;font-weight:800;color:var(--accent-ink);}
+  .price .now small{font-size:13px;font-weight:700;}
+
+  .buy{
+    display:flex;align-items:center;justify-content:center;gap:5px;
+    width:100%;margin-top:auto;
+    background:var(--accent);color:#fff;
+    font-size:14px;font-weight:700;
+    text-decoration:none;
+    height:46px;border-radius:12px;
+    transition:transform .08s ease,filter .15s ease;
+  }
+  .buy:active{transform:scale(.985);}
+  @media(hover:hover){.buy:hover{filter:brightness(.94);}}
+  .buy.disabled{background:#D8D2CB;color:#fff;pointer-events:none;}
+
+  /* ---------- 푸터 안내 ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    margin-top:30px;padding-top:26px;
+    font-size:13.5px;color:var(--muted);line-height:1.85;
+  }
+  footer h3{font-size:14px;color:var(--ink);font-weight:800;margin-bottom:8px;}
+  footer .row{margin-bottom:18px;white-space:pre-line;}
+  footer a{color:var(--accent-ink);font-weight:700;text-decoration:none;}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow" id="hEyebrow"></div>
+    <h1 id="hTitle"></h1>
+    <p id="hSub"></p>
+  </header>
+
+  <div id="deadline"></div>
+  <div class="chips" id="chips"></div>
+
+  <main id="products"></main>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+/* ================================================================
+   ① 공구 기본 정보 — 여기만 채워주세요
+   ================================================================ */
+const CONFIG = {
+  eyebrow: "",                              // 비우면 표시 안 됨
+  title:   "WOOING Jewelry (JK collection)", // 제목
+  subtitle:"",                              // 비우면 표시 안 됨
+
+  // 기간 표시 (그냥 글자로 보여줌). 비우면 배너 사라짐
+  dateLabel: "6/28 ~",
+
+  // 안내 칩 (없앰)
+  chips: [],
+
+  // 맨 아래 안내문
+  notice: [
+    { h: "배송 안내", t: "제작 상품이므로 2주 이상 소요됨을 양해 부탁드립니다 :)\n(일부 상품의 제작이 지연될 시 연락드립니다)\n(배송비는 국내와 해외 지역별로 다릅니다)" },
+    { h: "교환·환불", t: "제품 교환과 환불의 경우 wooing 의 약관을 따르며,\n모든 제품 관련 문의는 @wooing_official 로 부탁드립니다" }
+  ],
+  contact: { label: "@wooing_official", url: "https://instagram.com/wooing_official" }
+};
+
+/* ================================================================
+   ② 상품 목록 — 이 배열만 수정하면 카드가 자동으로 만들어져요
+   ----------------------------------------------------------------
+   image  : 상품 사진 주소 (없으면 "" → 자리표시 박스가 나와요)
+   name   : 상품명
+   desc   : 설명 (줄바꿈은 \n)
+   price  : 공구가 (숫자만)
+   was    : 정가 (선택 — 넣으면 할인%가 자동 표시, 없으면 0)
+   link   : 결제 페이지 주소 (★ 꼭 채워주세요)
+   soldout: 품절이면 true
+   ================================================================ */
+const PRODUCTS = [
+  {
+    image: "",
+    name:  "상품 이름 1",
+    desc:  "여기에 상품 설명을 적어주세요.\n두 줄, 세 줄도 가능해요.",
+    price: 15000,
+    was:   19000,
+    link:  "https://결제페이지주소-1",
+    soldout: false
+  },
+  {
+    image: "",
+    name:  "상품 이름 2",
+    desc:  "간단한 한 줄 설명도 좋아요.",
+    price: 23000,
+    was:   0,
+    link:  "https://결제페이지주소-2",
+    soldout: false
+  },
+  {
+    image: "",
+    name:  "상품 이름 3",
+    desc:  "소재, 사이즈, 색상 같은 포인트를 적어주세요.",
+    price: 9900,
+    was:   12000,
+    link:  "https://결제페이지주소-3",
+    soldout: false
+  },
+  {
+    image: "",
+    name:  "상품 이름 4",
+    desc:  "이렇게 같은 형식으로 계속 추가돼요.",
+    price: 28000,
+    was:   0,
+    link:  "https://결제페이지주소-4",
+    soldout: false
+  },
+  {
+    image: "",
+    name:  "상품 이름 5",
+    desc:  "품절이면 soldout 을 true 로 바꾸세요.",
+    price: 17000,
+    was:   21000,
+    link:  "https://결제페이지주소-5",
+    soldout: true
+  },
+  {
+    image: "",
+    name:  "상품 이름 6",
+    desc:  "상품은 원하는 만큼 늘리거나 줄일 수 있어요.",
+    price: 34000,
+    was:   0,
+    link:  "https://결제페이지주소-6",
+    soldout: false
+  }
+];
+
+/* ================================================================
+   ③ 화면 그리기 (여긴 손대지 않아도 돼요)
+   ================================================================ */
+const won = n => Number(n).toLocaleString("ko-KR");
+
+// 헤더 (빈 값은 숨김)
+const elEye = document.getElementById("hEyebrow");
+const elSub = document.getElementById("hSub");
+if(CONFIG.eyebrow){ elEye.textContent = CONFIG.eyebrow; } else { elEye.remove(); }
+document.getElementById("hTitle").textContent = CONFIG.title || "";
+if(CONFIG.subtitle){ elSub.textContent = CONFIG.subtitle; } else { elSub.remove(); }
+
+// 기간 배너
+(function(){
+  const el = document.getElementById("deadline");
+  if(!CONFIG.dateLabel){ el.remove(); return; }
+  el.className = "deadline";
+  el.innerHTML = `<span class="dday">기간</span> ${CONFIG.dateLabel}`;
+})();
+
+// 안내 칩
+(function(){
+  const el = document.getElementById("chips");
+  if(!CONFIG.chips || !CONFIG.chips.length){ el.remove(); return; }
+  el.innerHTML = CONFIG.chips.map(c => `<span>${c}</span>`).join("");
+})();
+
+// 상품 카드
+document.getElementById("products").innerHTML = PRODUCTS.map(p => {
+  const off = (p.was && p.was > p.price)
+    ? Math.round((1 - p.price / p.was) * 100) : 0;
+
+  const thumb = p.image
+    ? `<img src="${p.image}" alt="${p.name}" loading="lazy">`
+    : `<div class="ph">상품 사진<br>image 주소를 넣어주세요</div>`;
+
+  const badge   = off ? `<span class="badge">${off}%</span>` : "";
+  const soldTag = p.soldout ? `<div class="soldout-tag">SOLD&nbsp;OUT</div>` : "";
+  const wasHtml = (p.was && p.was > p.price)
+    ? `<span class="was">${won(p.was)}원</span>` : "";
+
+  const btn = p.soldout
+    ? `<span class="buy disabled">품절</span>`
+    : `<a class="buy" href="${p.link}" target="_blank" rel="noopener">구매하기 →</a>`;
+
+  return `
+    <article class="card ${p.soldout ? "soldout" : ""}">
+      <div class="thumb">${thumb}${badge}${soldTag}</div>
+      <div class="body">
+        <h2>${p.name}</h2>
+        <p class="desc">${p.desc}</p>
+        <div class="price">
+          ${wasHtml}
+          <span class="now">${won(p.price)}<small>원</small></span>
+        </div>
+        ${btn}
+      </div>
+    </article>`;
+}).join("");
+
+// 푸터
+(function(){
+  const el = document.getElementById("footer");
+  const rows = (CONFIG.notice || [])
+    .map(n => `<div class="row"><h3>${n.h}</h3>${n.t}</div>`).join("");
+  const contact = CONFIG.contact
+    ? `<div class="row"><a href="${CONFIG.contact.url}" target="_blank" rel="noopener">${CONFIG.contact.label}</a></div>`
+    : "";
+  el.innerHTML = rows + contact;
+})();
+</script>
+</body>
+</html>
